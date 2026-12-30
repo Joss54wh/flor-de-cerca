@@ -107,6 +107,6 @@ window.FLOR_DE_CERCA = {
      url → dominio definitivo cuando lo tengas (ej. "https://flordecerca.com").
      ------------------------------------------------------------------ */
   site: {
-    url: "",
+    url: "https://joss54wh.github.io/flor-de-cerca/",
   },
 };

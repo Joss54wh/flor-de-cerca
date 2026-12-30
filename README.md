@@ -69,10 +69,14 @@ Tipografías: Cormorant Garamond (títulos) y Montserrat (textos), alojadas loca
 - `assets/brand/` — logotipo vectorizado desde el original: completo, flor, logotipo en texto, ornamento, versiones claras, favicon e iconos.
 - `assets/illustrations/` — ilustraciones botánicas construidas con la flor del logotipo: rama del inicio, rama del contacto y un arreglo por categoría (ramo envuelto, caja sombrerera, florero, mini ramo y ramo con tarjeta). Son SVG: se pueden reemplazar por otros dibujos o fotos manteniendo el mismo nombre de archivo.
 
-## 8. Cuando tengas dominio
+## 8. Dirección del sitio
 
-1. En `js/config.js` → `site.url` escribe el dominio.
-2. En `index.html`, cambia `og:image` por la dirección completa, por ejemplo `https://tudominio.com/assets/brand/og-image.jpg` (las redes sociales necesitan la URL completa para mostrar la vista previa) y añade `<link rel="canonical" href="https://tudominio.com/">`.
+El sitio se publica con GitHub Pages en **https://joss54wh.github.io/flor-de-cerca/**. Cada cambio que se sube a la rama `main` se publica solo en uno o dos minutos.
+
+### Cuando tengas dominio propio
+
+1. En GitHub: Settings → Pages → Custom domain, escribe tu dominio y sigue las instrucciones de DNS.
+2. En `js/config.js` → `site.url` y en `index.html` (`og:url`, `og:image`, `canonical` y los datos estructurados) cambia `https://joss54wh.github.io/flor-de-cerca/` por tu dominio.
 
 ## 9. Estructura
 
