@@ -1146,7 +1146,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .field-grid .field { margin-top: 0; }
 .counter { align-self: flex-end; font-size: 0.68rem; color: var(--ink-soft); }
 
-.budget-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.budget-row { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .chips:not([hidden]) + .budget-row { margin-top: 1rem; }
 .budget-row .field { flex: 1 1 14rem; min-width: 0; }
 .check {
@@ -1286,6 +1286,28 @@ button, input, textarea, select { font: inherit; color: inherit; }
   color: var(--wine);
 }
 .why-item p { margin: 0; font-size: 0.9rem; line-height: 1.7; color: var(--ink-soft); }
+
+/* Entregas */
+.delivery { background: var(--cream); }
+.delivery-list { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line-strong); }
+.delivery-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 0.75rem 2.5rem;
+  align-items: baseline;
+  padding: 1.9rem 0;
+  border-top: 1px solid var(--line-strong);
+}
+.delivery-list h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.6rem, 2.4vw, 2rem); font-weight: 500; line-height: 1.15; color: var(--wine); }
+.delivery-list p { margin: 0; font-size: 0.95rem; line-height: 1.7; color: var(--ink-soft); }
+.delivery-list strong { font-size: 0.95rem; font-weight: 600; color: var(--wine); text-align: right; }
+.type-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.field-place { margin-top: 1rem; }
+@media (max-width: 760px) {
+  .delivery-list li { grid-template-columns: 1fr; padding: 1.6rem 0; }
+  .delivery-list strong { text-align: left; }
+  .type-grid.type-grid-3 { grid-template-columns: 1fr; }
+}
 
 /* =====================================================================
    F · CONTACTO
@@ -1578,4 +1600,68 @@ body.menu-open .wa-float { opacity: 0; pointer-events: none; }
 @media print {
   .site-header, .wa-float, .mobile-menu, .marquee, .scroll-cue { display: none !important; }
   body::before { display: none; }
+}
+
+/* =====================================================================
+   AJUSTES PARA CELULAR
+   ===================================================================== */
+html, body { overflow-x: clip; }
+
+@media (max-width: 640px) {
+  .section { padding-block: 3.75rem; }
+  .section-head { margin-bottom: 2.25rem; }
+
+  /* Encabezado sólido: el texto ya no se transparenta detrás */
+  .site-header.is-scrolled { background: var(--cream); -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+  /* Portada: título y botón de pedido en la primera pantalla */
+  .hero { padding-top: calc(var(--header-h) + 0.75rem); padding-bottom: 3.5rem; }
+  .hero-grid { gap: 1.75rem; }
+  .hero-visual { width: min(50vw, 27svh, 230px); margin-top: 0.75rem; }
+  .hero-title { font-size: clamp(2.3rem, 10.5vw, 2.9rem); }
+  .hero-copy .eyebrow { display: none; }
+
+  /* Enlaces con la línea completa */
+  .link-arrow { padding-block: 0.75rem; }
+  .link-arrow::after { transform: none; bottom: 0.35rem; }
+
+  .essence-visual { max-width: 260px; }
+
+  /* Catálogo compacto: dibujo a la izquierda, texto a la derecha */
+  .category-grid { gap: 0.9rem; }
+  .cat-card { flex-direction: row; align-items: stretch; }
+  .cat-card .cat-media,
+  .cat-card:nth-child(4) .cat-media,
+  .cat-card:nth-child(5) .cat-media {
+    flex: 0 0 34%;
+    margin: 0.6rem 0 0.6rem 0.6rem;
+    aspect-ratio: auto;
+    min-height: 10.5rem;
+    border-radius: 999px 999px 2px 2px;
+  }
+  .cat-card .cat-media .ph-frame { display: none; }
+  .cat-card .ph-ill { height: auto; width: 125%; top: 54%; }
+  .cat-body { min-width: 0; padding: 1.1rem 1rem 0.6rem 1.1rem; }
+  .cat-meta { display: none; }
+  .cat-body h3 { font-size: 1.5rem; }
+  .cat-body > p:not(.cat-meta) { margin: 0.4rem 0 0.9rem; font-size: 0.88rem; line-height: 1.5; }
+  .cat-actions { flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+
+  /* 16 px evita que el iPhone haga zoom al tocar un campo */
+  .field input, .field textarea { font-size: 16px; min-width: 0; max-width: 100%; }
+  .field textarea { font-size: 1.15rem; }
+
+  .btn-wa { white-space: nowrap; letter-spacing: 0.06em; font-size: 0.68rem; }
+  .contact-ill { display: none; }
+  .contact-info { margin-top: 2.5rem; padding-top: 2rem; }
+}
+
+@media (max-width: 640px) {
+  .hero-visual { width: min(46vw, 21svh, 200px); margin-top: -0.75rem; margin-bottom: 1.25rem; }
+  .hero-grid { gap: 1.5rem; }
+  .hero-copy > * { margin-top: 0; }
+  .hero-title { margin-bottom: 1rem; }
+  .hero-lead { margin-bottom: 1.4rem; font-size: 0.98rem; line-height: 1.55; }
+  .hero-actions { margin-top: 0; gap: 0.4rem; }
+  .cat-actions .btn { white-space: nowrap; letter-spacing: 0.08em; padding-inline: 1.1rem; }
 }

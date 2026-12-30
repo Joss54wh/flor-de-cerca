@@ -175,7 +175,7 @@
                         <h3>${esc(c.name)}</h3>
             <p>${esc(c.description)}</p>
             <div class="cat-actions">
-              <a class="btn btn-small" href="#" data-wa="category" data-name="${esc(c.name)}">Solicitar diseño</a>
+              <a class="btn btn-small" href="#" data-wa="category" data-name="${esc(c.name)}">Preguntar precio</a>
               <a class="link-arrow link-small" href="#disena" data-preset="${esc(c.occasion || "")}" data-preset-cat="${esc(c.name)}">Personalizar <span aria-hidden="true">→</span></a>
             </div>
           </div>
@@ -246,6 +246,10 @@
       occasions: (opts.occasions || []).map(
         (o) => `<label class="chip"><input type="radio" name="occasion" value="${esc(o)}"><span>${esc(o)}</span></label>`
       ),
+      deliveryTypes: (opts.deliveryTypes || []).map(
+        (t) =>
+          `<label class="type"><input type="radio" name="delivery" value="${esc(t.label)}"><span><strong>${esc(t.label)}</strong><small>${esc(t.hint)}</small></span></label>`
+      ),
       arrangementTypes: (opts.arrangementTypes || []).map((t) => {
         const label = typeof t === "string" ? t : t.label;
         const hint = typeof t === "string" ? "" : t.hint;
@@ -296,6 +300,7 @@
       budget,
       recipient: (fd.get("recipient") || "").trim(),
       date: fd.get("date") || "",
+      delivery: [fd.get("delivery"), (fd.get("place") || "").trim()].filter(Boolean).join(" · "),
       message: (fd.get("message") || "").trim(),
     };
   }
@@ -314,6 +319,7 @@
     set("colors", s.colors.join(", "), "Por elegir");
     set("budget", s.budget, "Por definir");
     set("date", fmtDate(s.date), "Por definir");
+    set("delivery", s.delivery, "Por elegir");
     const msg = $('[data-sum="message"]');
     msg.hidden = !s.message;
     msg.textContent = s.message ? `“${s.message}”` : "";
@@ -338,6 +344,7 @@
     add("Presupuesto aproximado", s.budget);
     add("Para", s.recipient);
     add("Fecha deseada", fmtDate(s.date));
+    add("Entrega", s.delivery);
     if (s.message) lines.push(`• Mensaje para la tarjeta: “${s.message}”`);
     if (lines.length === 2) lines.push("Aún no tengo todo definido y me gustaría que me orienten.");
     lines.push("", messages.builderOutro || "¿Me ayudan a diseñarlo?");

@@ -36,8 +36,8 @@ window.FLOR_DE_CERCA = {
     whatsapp: "525586038085",
     instagram: "florde.cerca",
     email: "",
-    hours: "",
-    area: "",
+    hours: "8:00 a. m. a 8:00 p. m.",
+    area: "Ciudad de México",
     note: "",
   },
 
@@ -49,7 +49,7 @@ window.FLOR_DE_CERCA = {
     general:
       "¡Hola, Flor de Cerca! 🌸 Me gustaría crear un detalle especial. ¿Me pueden ayudar?",
     category:
-      "¡Hola, Flor de Cerca! 🌸 Me interesa un diseño de la categoría «{categoria}». ¿Me cuentan qué opciones tienen?",
+      "¡Hola, Flor de Cerca! 🌸 Me interesa un diseño de la categoría «{categoria}». ¿Me cuentan qué opciones y precios tienen?",
     product:
       "¡Hola, Flor de Cerca! 🌸 Me interesa el diseño «{producto}». ¿Está disponible?",
     builderIntro: "¡Hola, Flor de Cerca! 🌸 Quiero crear un detalle personalizado:",
@@ -100,6 +100,12 @@ window.FLOR_DE_CERCA = {
     /* Si defines rangos (p. ej. ["Hasta $500", "$500 – $900"]) se
        mostrarán como opciones. Vacío = campo de texto libre. */
     budgetRanges: [],
+    /* Formas de entrega. */
+    deliveryTypes: [
+      { label: "Entrega en tienda", hint: "Sin costo" },
+      { label: "Entrega en metro", hint: "Líneas 2, 8 y 9 · Sin costo" },
+      { label: "Entrega personal", hint: "Costo extra según la distancia" },
+    ],
   },
 
   /* ------------------------------------------------------------------
